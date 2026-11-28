@@ -759,22 +759,7 @@ def alerts():
 
     return render_page("Alerts", """
     <h1>Energy Alerts 🔔</h1>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    {% for message in messages %}<div class="card">{{ message }}</div>{% endfor %}
+{% for message in messages %}<div class="card">{{ message }}</div>{% endfor %}
     <p class="small">These are calculated when the page is opened, not push notifications.</p>
     """, messages=messages)
 
