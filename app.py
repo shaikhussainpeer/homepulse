@@ -1,19 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import os
 import io
 import csv
@@ -394,23 +378,6 @@ def register():
     <label>Email</label><input type="email" name="email" maxlength="150" required>
     <label>Password (minimum 8 characters)</label><input type="password" name="password" minlength="8" required>
     <button>Create Account</button>
-
-6.4 kWh
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     </form></div>
     """)
 
