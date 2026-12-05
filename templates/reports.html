@@ -1,0 +1,29 @@
+
+{% extends "base.html" %}
+
+{% block title %}Energy Reports | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <h1>Download Energy Reports</h1>
+    <p>Download a report of your registered appliances and estimated energy consumption.</p>
+
+    <div class="card">
+        <h2>CSV Report</h2>
+        <p>Download your appliance information in spreadsheet-compatible CSV format.</p>
+        <a href="{{ url_for('export_csv') }}" class="btn btn-primary">
+            Download CSV Report
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>PDF Report</h2>
+        <p>Download a formatted PDF report containing your estimated consumption and electricity costs.</p>
+        <a href="{{ url_for('export_pdf') }}" class="btn btn-primary">
+            Download PDF Report
+        </a>
+    </div>
+
+    <p><small>All electricity costs are estimates, not actual utility bills.</small></p>
+</section>
+{% endblock %}
