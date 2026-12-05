@@ -1,0 +1,130 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | HomePulse{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="badge badge-success mb-2">
+                ⚡ SMART ENERGY MANAGEMENT
+            </div>
+
+            <h1>
+                Power Your Home.<br>
+                <span>Control Your Energy.</span>
+            </h1>
+
+            <p>
+                Monitor electricity consumption, predict your monthly
+                bills, discover smart saving opportunities, and build
+                a more energy-efficient home with HomePulse.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{{ url_for('register') }}" class="btn btn-primary">
+                    Get Started →
+                </a>
+
+                <a href="{{ url_for('login') }}" class="btn btn-outline">
+                    Sign In
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <h2>Everything Your Home Needs</h2>
+            <p>
+                Powerful tools to understand and manage household energy.
+            </p>
+        </div>
+
+        <div class="grid">
+
+            <div class="card feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Appliance Management</h3>
+                <p>
+                    Add and manage household appliances, their power
+                    ratings, and daily usage.
+                </p>
+            </div>
+
+            <div class="card feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Bill Prediction</h3>
+                <p>
+                    Estimate your future electricity expenses using
+                    machine learning predictions.
+                </p>
+            </div>
+
+            <div class="card feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Energy Analytics</h3>
+                <p>
+                    Understand your electricity consumption through
+                    interactive charts and reports.
+                </p>
+            </div>
+
+            <div class="card feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Smart Recommendations</h3>
+                <p>
+                    Discover practical ways to reduce unnecessary
+                    electricity consumption.
+                </p>
+            </div>
+
+            <div class="card feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Budget Planner</h3>
+                <p>
+                    Set monthly electricity budgets and monitor
+                    your estimated expenses.
+                </p>
+            </div>
+
+            <div class="card feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>Energy Challenges</h3>
+                <p>
+                    Build better electricity-saving habits through
+                    simple energy challenges.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="card text-center">
+            <div class="feature-icon" style="margin: 0 auto 15px;">
+                🏡
+            </div>
+
+            <h2>Make Every Unit Count</h2>
+
+            <p class="mb-2">
+                Start understanding your household energy consumption
+                and take control of your electricity expenses.
+            </p>
+
+            <a href="{{ url_for('register') }}" class="btn btn-primary mt-1">
+                Create Your Account →
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
