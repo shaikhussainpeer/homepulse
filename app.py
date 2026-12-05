@@ -879,39 +879,42 @@ def assistant():
 @app.route("/comparison")
 @login_required
 def comparison():
-    appliances_data = get_appliance_energy(session["user_id"])
+    user_id = session["user_id"]
+
+    with get_db() as db:
+        rows = db.execute(
+            """
+            SELECT id, name, category, wattage, hours, quantity
+            FROM appliances
+            WHERE user_id = ?
+            ORDER BY name
+            """,
+            (user_id,)
+        ).fetchall()
 
     appliances_list = []
 
-    for item in appliances_data:
+    for row in rows:
+        units = calculate_appliance_energy(
+            row["wattage"],
+            row["hours"],
+            30,
+            row["quantity"]
+        )
+
         appliances_list.append({
-            "name": item["name"],
-            "category": item["category"],
-            "wattage": next(
-                (
-                    row["wattage"]
-                    for row in get_user_appliance_rows(session["user_id"])
-                    if row["id"] == item["id"]
-                ),
-                0
-            ),
-            "hours": next(
-                (
-                    row["hours"]
-                    for row in get_user_appliance_rows(session["user_id"])
-                    if row["id"] == item["id"]
-                ),
-                0
-            ),
-            "monthly_units": item["units"],
-            "monthly_cost": item["cost"]
+            "name": row["name"],
+            "category": row["category"],
+            "wattage": row["wattage"],
+            "hours": row["hours"],
+            "monthly_units": round(units, 2),
+            "monthly_cost": calculate_bill(units)
         })
 
     return render_template(
         "comparison.html",
         appliances=appliances_list
     )
-
 
 def get_user_appliance_rows(user_id):
     with get_db() as db:
