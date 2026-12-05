@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Predictions | HomePulse{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="page-header">
+        <h1>🤖 AI Electricity Predictions</h1>
+        <p>Explore estimated electricity expenses using machine learning.</p>
+    </div>
+
+    <div class="card">
+
+        <div class="feature-icon">🧠</div>
+
+        <h2 class="section-title">Monthly Bill Prediction</h2>
+
+        <p class="text-muted mb-2">
+            Enter your expected monthly electricity consumption
+            to estimate your electricity bill.
+        </p>
+
+        <form method="POST" action="{{ url_for('predictions') }}">
+
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.units.label }}
+
+                {{ form.units(
+                    class="form-control",
+                    placeholder="Enter monthly units in kWh"
+                ) }}
+
+                {% for error in form.units.errors %}
+                    <small class="text-green">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Generate AI Prediction →
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if prediction is not none %}
+
+    <div class="card mt-3">
+
+        <div class="text-center">
+
+            <div class="feature-icon" style="margin: auto auto 15px;">
+                📈
+            </div>
+
+            <h2>Prediction Result</h2>
+
+            <p class="text-muted mt-1">
+                Estimated electricity bill
+            </p>
+
+            <div class="stat-value text-green"
+                 style="font-size: 42px;">
+                ₹{{ "%.2f"|format(prediction) }}
+            </div>
+
+            <p class="text-muted">
+                Based on your entered electricity consumption.
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <div class="grid-2 mt-3">
+
+        <div class="card">
+            <div class="feature-icon">⚡</div>
+            <h3>Consumption Analysis</h3>
+
+            <p>
+                Use your appliance data to understand your
+                household's electricity consumption.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="feature-icon">💡</div>
+            <h3>Energy Optimization</h3>
+
+            <p>
+                Explore ways to reduce energy usage and
+                manage electricity expenses.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="alert alert-info mt-3">
+        <strong>Important:</strong>
+        This is an educational machine learning demonstration
+        using sample training data. Predictions are estimates,
+        not guaranteed electricity bills or validated forecasts.
+    </div>
+
+</div>
+
+{% endblock %}
