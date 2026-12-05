@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+
+{% block title %}Energy Alerts | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <h1>Energy Alerts</h1>
+    <p>Monitor your electricity consumption and monthly budget.</p>
+
+    {% for alert in alerts %}
+    <div class="card alert-card">
+        <h2>{{ alert.title }}</h2>
+        <p>{{ alert.message }}</p>
+        <small>{{ alert.time }}</small>
+        <p><strong>Status:</strong> {{ alert.type|capitalize }}</p>
+    </div>
+    {% else %}
+    <div class="card">
+        <p>No alerts are currently available.</p>
+    </div>
+    {% endfor %}
+
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+        Back to Dashboard
+    </a>
+</section>
+{% endblock %}
