@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block title %}Energy Challenges | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Energy Saving Challenges</h1>
+    <p>Build smart habits and make your home more energy efficient.</p>
+</section>
+
+<section class="card">
+    <h2>Your Challenges</h2>
+
+    {% if challenges %}
+        <div class="feature-grid">
+            {% for challenge in challenges %}
+            <article class="card">
+                <h3>⚡ {{ challenge.title }}</h3>
+
+                {% if challenge.completed %}
+                    <span class="badge badge-success">Completed</span>
+                {% else %}
+                    <span class="badge badge-warning">In Progress</span>
+                {% endif %}
+
+                {% if not challenge.completed %}
+                <form method="POST" action="{{ url_for('complete_challenge', challenge_id=challenge.id) }}">
+                    {{ csrf_token() }}
+                    <button type="submit" class="btn btn-primary">
+                        Mark as Completed
+                    </button>
+                </form>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No challenges available yet.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Challenge Ideas</h2>
+    <ul>
+        <li>Switch off unused lights for seven days.</li>
+        <li>Reduce unnecessary fan and AC usage.</li>
+        <li>Unplug unused chargers and devices.</li>
+        <li>Use natural daylight whenever possible.</li>
+    </ul>
+</section>
+{% endblock %}
