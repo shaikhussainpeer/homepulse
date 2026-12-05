@@ -91,4 +91,34 @@
     </div>
 </section>
 
+<style>
+.password-wrapper {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 20px;
+}
+</style>
+
+<script>
+function togglePassword(id, button) {
+    const password = document.getElementById(id);
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "🙈";
+    } else {
+        password.type = "password";
+        button.textContent = "👁";
+    }
+}
+</script>
 {% endblock %}
