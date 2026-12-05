@@ -59,7 +59,17 @@
 
             <div class="form-group">
                 {{ form.confirm_password.label }}
-                {{ form.confirm_password(class="form-control", placeholder="Confirm your password") }}
+<div class="password-wrapper">
+    {{ form.confirm_password(
+        class="form-control",
+        placeholder="Confirm your password",
+        id="confirmPassword"
+    ) }}
+    <button type="button" class="password-toggle"
+            onclick="togglePassword('confirmPassword', this)">
+        👁
+    </button>
+</div>
                 {% for error in form.confirm_password.errors %}
                     <small class="error-message">{{ error }}</small>
                 {% endfor %}
