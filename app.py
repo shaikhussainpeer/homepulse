@@ -211,13 +211,20 @@ def get_current_user():
         ).fetchone()
 
 
+
 def login_required(view):
     @wraps(view)
     def wrapped(*args, **kwargs):
-        if not session.get("user_id"):
-            flash("Please log in to continue.", "warning")
+        user = get_current_user()
+
+        # Reject missing or invalid user sessions
+        if user is None:
+            session.clear()
+            flash("Your session expired. Please log in again.", "warning")
             return redirect(url_for("login"))
+
         return view(*args, **kwargs)
+
     return wrapped
 
 
