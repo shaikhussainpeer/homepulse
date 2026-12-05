@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block title %}Energy Assistant | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <h1>HomePulse Energy Assistant</h1>
+    <p>Ask questions about electricity bills, appliances, and energy saving.</p>
+
+    <div class="card">
+        <form method="POST" action="{{ url_for('assistant') }}">
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.question.label }}
+                {{ form.question(class="form-control",
+                    placeholder="Example: How can I reduce my electricity bill?",
+                    rows="5") }}
+
+                {% for error in form.question.errors %}
+                    <small>{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class="btn btn-primary") }}
+        </form>
+    </div>
+
+    {% if answer %}
+    <div class="card">
+        <h2>Assistant Response</h2>
+        <p>{{ answer }}</p>
+    </div>
+    {% endif %}
+
+    <div class="card">
+        <h3>Try asking:</h3>
+        <ul>
+            <li>How can I reduce my electricity bill?</li>
+            <li>Which appliance uses the most energy?</li>
+            <li>How can I save electricity using my AC?</li>
+            <li>How much is my estimated monthly bill?</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}
