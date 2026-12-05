@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}Smart Devices | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <h1>Smart Home Devices</h1>
+    <p>Add and manage your simulated smart home devices.</p>
+
+    <div class="card">
+        <h2>Add New Device</h2>
+
+        <form method="POST" action="{{ url_for('devices') }}">
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.name.label }}
+                {{ form.name(class="form-control",
+                             placeholder="Enter device name") }}
+                {% for error in form.name.errors %}
+                    <small>{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class="btn btn-primary") }}
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Your Devices</h2>
+
+        {% for device in devices %}
+        <div class="device-item">
+            <h3>{{ device.name }}</h3>
+            <p>Status: {{ device.status }}</p>
+        </div>
+        <hr>
+        {% else %}
+        <p>No devices added yet. Add your first device above.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
