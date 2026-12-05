@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}HomePulse{% endblock %}</title>
+
+    <meta name="description" content="HomePulse - Smart Home Energy Intelligence Platform">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a href="{{ url_for('home') }}" class="logo">
+        Home<span>Pulse</span> ⚡
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+            type="button" aria-label="Toggle navigation"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+
+        {% if user %}
+
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('appliances') }}">Appliances</a>
+            <a href="{{ url_for('calculator') }}">Calculator</a>
+            <a href="{{ url_for('analytics') }}">Analytics</a>
+            <a href="{{ url_for('predictions') }}">AI Predictions</a>
+            <a href="{{ url_for('savings') }}">Savings</a>
+            <a href="{{ url_for('budget') }}">Budget</a>
+            <a href="{{ url_for('alerts') }}">Alerts</a>
+            <a href="{{ url_for('challenges') }}">Challenges</a>
+            <a href="{{ url_for('devices') }}">IoT Devices</a>
+            <a href="{{ url_for('comparison') }}">Compare</a>
+            <a href="{{ url_for('reports') }}">Reports</a>
+            <a href="{{ url_for('assistant') }}">Assistant</a>
+
+            {% if user.role == 'admin' %}
+                <a href="{{ url_for('admin') }}">Admin</a>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('logout') }}"
+                  class="logout-form">
+                <input type="hidden" name="csrf_token"
+                       value="{{ csrf_token() }}">
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="nav-register">
+                Get Started
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+</header>
+
+<main class="main-content">
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for message in messages %}
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<footer class="site-footer">
+    <p>
+        © {{ current_year }} HomePulse.
+        Smart Home Energy Intelligence Platform.
+    </p>
+    <p>Monitor. Analyze. Save Energy. 🌱</p>
+</footer>
+
+<script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    if (menuToggle && mainNav) {
+        menuToggle.addEventListener("click", function () {
+            const isOpen = mainNav.classList.toggle("active");
+            menuToggle.setAttribute("aria-expanded", isOpen);
+        });
+    }
+</script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>
