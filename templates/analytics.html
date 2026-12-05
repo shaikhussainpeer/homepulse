@@ -1,0 +1,131 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analytics | HomePulse{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="page-header">
+        <h1>📊 Energy Analytics</h1>
+        <p>Understand your household electricity consumption.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card stat-card">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-label">Monthly Consumption</div>
+            <div class="stat-value">
+                {{ "%.2f"|format(total_units) }} kWh
+            </div>
+            <p>Total estimated energy usage</p>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-icon">₹</div>
+            <div class="stat-label">Estimated Monthly Bill</div>
+            <div class="stat-value">
+                ₹{{ "%.2f"|format(total_bill) }}
+            </div>
+            <p>Estimated electricity expense</p>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-icon">🔌</div>
+            <div class="stat-label">Active Appliances</div>
+            <div class="stat-value">{{ appliance_count }}</div>
+            <p>Registered appliances</p>
+        </div>
+
+    </div>
+
+    <div class="grid-2 mt-3">
+
+        <div class="card">
+            <h2 class="section-title">Appliance Energy Distribution</h2>
+
+            <div class="chart-container">
+                <canvas id="applianceChart"></canvas>
+            </div>
+
+            <script type="application/json" id="applianceChartData">
+                {{ appliance_chart|tojson }}
+            </script>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">Monthly Consumption Trend</h2>
+
+            <div class="chart-container">
+                <canvas id="consumptionChart"></canvas>
+            </div>
+
+            <script type="application/json" id="consumptionChartData">
+                {{ consumption_chart|tojson }}
+            </script>
+        </div>
+
+    </div>
+
+    <div class="card mt-3">
+        <h2 class="section-title">Electricity Bill Overview</h2>
+
+        <div class="chart-container">
+            <canvas id="billChart"></canvas>
+        </div>
+
+        <script type="application/json" id="billChartData">
+            {{ bill_chart|tojson }}
+        </script>
+    </div>
+
+    <div class="card mt-3">
+        <h2 class="section-title">Appliance Consumption Details</h2>
+
+        {% if appliance_details %}
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Appliance</th>
+                            <th>Monthly Units</th>
+                            <th>Estimated Cost</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for appliance in appliance_details %}
+                        <tr>
+                            <td>{{ appliance.name }}</td>
+                            <td>{{ "%.2f"|format(appliance.units) }} kWh</td>
+                            <td>₹{{ "%.2f"|format(appliance.cost) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        {% else %}
+
+            <p class="text-muted">
+                Add appliances to see your energy analytics.
+            </p>
+
+        {% endif %}
+    </div>
+
+    <p class="text-muted mt-2">
+        Note: Charts are based on your registered appliance data.
+        Historical trends require recorded monthly readings.
+    </p>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}
