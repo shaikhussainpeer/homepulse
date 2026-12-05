@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block title %}Appliance Comparison | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <h1>Appliance Comparison</h1>
+    <p>Compare the estimated monthly electricity consumption of your appliances.</p>
+
+    <div class="card">
+        {% if appliances %}
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Appliance</th>
+                        <th>Category</th>
+                        <th>Wattage</th>
+                        <th>Daily Hours</th>
+                        <th>Monthly Units</th>
+                        <th>Monthly Cost</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for appliance in appliances %}
+                    <tr>
+                        <td>{{ appliance.name }}</td>
+                        <td>{{ appliance.category }}</td>
+                        <td>{{ appliance.wattage }} W</td>
+                        <td>{{ appliance.hours }}</td>
+                        <td>{{ appliance.monthly_units }} kWh</td>
+                        <td>₹{{ appliance.monthly_cost }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>No appliances found. Add appliances to compare their energy usage.</p>
+        <a href="{{ url_for('appliances') }}" class="btn btn-primary">
+            Add Appliances
+        </a>
+        {% endif %}
+    </div>
+
+    <p><small>Estimated costs use the illustrative rate of ₹8 per unit.</small></p>
+</section>
+{% endblock %}
