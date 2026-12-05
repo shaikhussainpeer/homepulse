@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# HomePulse security and local database
+.env
+homepulse.db
+homepulse.db-journal
+instance/
