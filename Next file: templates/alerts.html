@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}Energy Alerts | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Energy Alerts</h1>
+    <p>Stay informed about your household electricity usage.</p>
+</section>
+
+<section class="card">
+    <h2>Your Notifications</h2>
+
+    {% if alerts %}
+        {% for alert in alerts %}
+        <div class="alert alert-{{ alert.type|default('info') }}">
+            <h3>{{ alert.title }}</h3>
+            <p>{{ alert.message }}</p>
+            {% if alert.time %}
+                <small>{{ alert.time }}</small>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-success">
+            <h3>You're all caught up!</h3>
+            <p>No new energy alerts are available right now.</p>
+        </div>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Energy Monitoring</h2>
+    <p>
+        HomePulse checks your registered appliance usage and provides
+        estimated alerts to help you manage electricity consumption.
+    </p>
+    <p class="muted">
+        Alerts are generated from your saved data when you open this page.
+        They are not real-time smart meter notifications.
+    </p>
+</section>
+{% endblock %}
