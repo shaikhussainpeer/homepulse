@@ -19,7 +19,7 @@ from wtforms import (
     SelectField, TextAreaField, SubmitField
 )
 from wtforms.validators import (
-    DataRequired, Length, NumberRange, EqualTo
+    DataRequired, Length, NumberRange, EqualTo, Regexp
 )
 from werkzeug.security import generate_password_hash, check_password_hash
 
