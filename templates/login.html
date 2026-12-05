@@ -7,7 +7,6 @@
 
 <div class="container">
     <div class="form-container">
-
         <div class="form-card">
 
             <div class="text-center mb-2">
@@ -43,11 +42,23 @@
                 <div class="form-group">
                     {{ form.password.label }}
 
-                    {{ form.password(
-                        class="form-control",
-                        placeholder="Enter your password",
-                        autocomplete="current-password"
-                    ) }}
+                    <div class="password-wrapper">
+                        {{ form.password(
+                            class="form-control",
+                            placeholder="Enter your password",
+                            autocomplete="current-password",
+                            id="loginPassword"
+                        ) }}
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('loginPassword', this)"
+                            aria-label="Show password"
+                            title="Show password">
+                            👁
+                        </button>
+                    </div>
 
                     {% for error in form.password.errors %}
                         <small class="text-green">{{ error }}</small>
@@ -69,8 +80,56 @@
             </p>
 
         </div>
-
     </div>
 </div>
+
+<style>
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper .form-control {
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 5px;
+    z-index: 2;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #16a34a;
+    border-radius: 4px;
+}
+</style>
+
+<script>
+function togglePassword(id, button) {
+    const password = document.getElementById(id);
+
+    if (!password) return;
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "🙈";
+        button.setAttribute("aria-label", "Hide password");
+        button.setAttribute("title", "Hide password");
+    } else {
+        password.type = "password";
+        button.textContent = "👁";
+        button.setAttribute("aria-label", "Show password");
+        button.setAttribute("title", "Show password");
+    }
+}
+</script>
 
 {% endblock %}
