@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account | HomePulse{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <h1>Create Your Account</h1>
+            <p>Join HomePulse and start managing your home energy.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            {{ form.hidden_tag() }}
+
+            <div class="form-group">
+                {{ form.name.label }}
+                {{ form.name(class="form-control", placeholder="Enter your full name") }}
+                {% for error in form.name.errors %}
+                    <small class="error-message">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.email.label }}
+                {{ form.email(class="form-control", placeholder="Enter your email address") }}
+                {% for error in form.email.errors %}
+                    <small class="error-message">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.password.label }}
+                {{ form.password(class="form-control", placeholder="Create a password") }}
+                {% for error in form.password.errors %}
+                    <small class="error-message">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.confirm_password.label }}
+                {{ form.confirm_password(class="form-control", placeholder="Confirm your password") }}
+                {% for error in form.confirm_password.errors %}
+                    <small class="error-message">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                {{ form.submit(class="btn btn-primary") }}
+            </div>
+
+        </form>
+
+        <div class="auth-footer">
+            <p>
+                Already have an account?
+                <a href="{{ url_for('login') }}">Login here</a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
