@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+
+{% block title %}Energy Reports | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Downloadable Energy Reports</h1>
+    <p>Download your household energy usage information.</p>
+</section>
+
+<section class="card">
+    <h2>Export Your Reports</h2>
+    <p>Choose a format to download your appliance and electricity usage data.</p>
+
+    <div class="feature-grid">
+        <article class="card">
+            <h3>📊 CSV Report</h3>
+            <p>Download your appliance information in spreadsheet format.</p>
+            <a href="{{ url_for('export_csv') }}" class="btn btn-primary">
+                Download CSV
+            </a>
+        </article>
+
+        <article class="card">
+            <h3>📄 PDF Report</h3>
+            <p>Download a printable summary of your energy consumption.</p>
+            <a href="{{ url_for('export_pdf') }}" class="btn btn-primary">
+                Download PDF
+            </a>
+        </article>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Report Information</h2>
+    <ul>
+        <li>Registered appliance details</li>
+        <li>Estimated monthly electricity consumption</li>
+        <li>Estimated electricity costs</li>
+    </ul>
+    <p class="muted">
+        Electricity costs are estimates based on the illustrative rate of ₹8 per unit.
+    </p>
+</section>
+{% endblock %}
