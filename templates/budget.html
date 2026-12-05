@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}Electricity Budget | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Electricity Budget Planner</h1>
+    <p>Set a monthly electricity budget and track your estimated spending.</p>
+</section>
+
+<section class="stats-grid">
+    <div class="card">
+        <h3>Monthly Budget</h3>
+        <p class="stat-value">₹{{ budget_amount|default(0) }}</p>
+    </div>
+    <div class="card">
+        <h3>Estimated Bill</h3>
+        <p class="stat-value">₹{{ estimated_bill|default(0) }}</p>
+    </div>
+    <div class="card">
+        <h3>Remaining Budget</h3>
+        <p class="stat-value">₹{{ remaining_budget|default(0) }}</p>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Set Your Monthly Budget</h2>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.amount.label }}
+            {{ form.amount(class="form-control", placeholder="Enter budget amount") }}
+            {% for error in form.amount.errors %}
+                <small class="error">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        {{ form.submit(class="btn btn-primary") }}
+    </form>
+</section>
+
+<section class="card">
+    <h2>Budget Status</h2>
+
+    {% if budget_amount|default(0) > 0 %}
+        {% if estimated_bill|default(0) > budget_amount %}
+            <p class="alert alert-danger">
+                Your estimated bill is above your monthly budget.
+                Try reducing electricity consumption.
+            </p>
+        {% else %}
+            <p class="alert alert-success">
+                Great! Your estimated bill is within your budget.
+            </p>
+        {% endif %}
+    {% else %}
+        <p>Set a budget to start tracking your electricity expenses.</p>
+    {% endif %}
+</section>
+{% endblock %}
