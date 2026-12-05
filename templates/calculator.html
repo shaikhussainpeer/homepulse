@@ -1,0 +1,140 @@
+
+{% extends "base.html" %}
+
+{% block title %}Electricity Calculator | HomePulse{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="page-header">
+        <h1>🧮 Electricity Calculator</h1>
+        <p>Calculate electricity consumption and estimate your bill.</p>
+    </div>
+
+    <div class="grid-2">
+
+        <div class="card">
+
+            <h2 class="section-title">Calculate Electricity Usage</h2>
+
+            <form method="POST" action="{{ url_for('calculator') }}">
+
+                {{ form.hidden_tag() }}
+
+                <div class="form-group">
+                    {{ form.wattage.label }}
+
+                    {{ form.wattage(
+                        class="form-control",
+                        placeholder="Example: 100"
+                    ) }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.hours.label }}
+
+                    {{ form.hours(
+                        class="form-control",
+                        placeholder="Hours used per day"
+                    ) }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.days.label }}
+
+                    {{ form.days(
+                        class="form-control",
+                        placeholder="Number of days"
+                    ) }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.quantity.label }}
+
+                    {{ form.quantity(
+                        class="form-control",
+                        placeholder="Number of appliances"
+                    ) }}
+                </div>
+
+                <div class="form-group">
+                    {{ form.rate.label }}
+
+                    {{ form.rate(
+                        class="form-control",
+                        placeholder="Example: 8"
+                    ) }}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Calculate Now →
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="card">
+
+            <h2 class="section-title">Calculation Results</h2>
+
+            {% if result %}
+
+                <div class="stat-card mb-2">
+                    <div class="stat-label">Total Energy Consumption</div>
+
+                    <div class="stat-value text-green">
+                        {{ "%.2f"|format(result.units) }} kWh
+                    </div>
+                </div>
+
+                <div class="stat-card mb-2">
+                    <div class="stat-label">Estimated Electricity Cost</div>
+
+                    <div class="stat-value text-blue">
+                        ₹{{ "%.2f"|format(result.bill) }}
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Calculation Formula</h3>
+
+                    <p class="mt-1">
+                        Energy = (Wattage × Hours × Days × Quantity) / 1000
+                    </p>
+
+                    <p class="text-green mt-1">
+                        Your estimated result is calculated successfully.
+                    </p>
+                </div>
+
+            {% else %}
+
+                <div class="text-center" style="padding: 45px 10px;">
+                    <div class="feature-icon" style="margin: auto auto 15px;">
+                        ⚡
+                    </div>
+
+                    <h3>Ready to Calculate?</h3>
+
+                    <p class="text-muted mt-1">
+                        Enter your appliance details and click
+                        Calculate Now to see your results.
+                    </p>
+                </div>
+
+            {% endif %}
+
+            <p class="text-muted mt-2">
+                Actual electricity bills may vary due to tariffs,
+                taxes, fixed charges, and other adjustments.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
