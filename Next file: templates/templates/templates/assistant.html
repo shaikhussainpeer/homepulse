@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Energy Assistant | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>AI Energy Assistant</h1>
+    <p>Get simple suggestions to manage your household electricity usage.</p>
+</section>
+
+<section class="card">
+    <h2>Ask Your Energy Assistant</h2>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.question.label }}
+            {{ form.question(class="form-control", placeholder="Example: How can I reduce my electricity bill?") }}
+            {% for error in form.question.errors %}
+                <small class="error">{{ error }}</small>
+            {% endfor %}
+        </div>
+        {{ form.submit(class="btn btn-primary") }}
+    </form>
+</section>
+
+{% if answer %}
+<section class="card">
+    <h2>Assistant Response</h2>
+    <p>{{ answer }}</p>
+</section>
+{% endif %}
+
+<section class="card">
+    <h2>Try Asking</h2>
+    <ul>
+        <li>How can I save electricity?</li>
+        <li>How can I reduce my AC usage?</li>
+        <li>How can I lower my monthly bill?</li>
+        <li>Which appliances consume more electricity?</li>
+    </ul>
+    <p class="muted">The assistant uses rule-based responses, not a live AI service.</p>
+</section>
+{% endblock %}
