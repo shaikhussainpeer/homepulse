@@ -41,7 +41,17 @@
 
             <div class="form-group">
                 {{ form.password.label }}
-                {{ form.password(class="form-control", placeholder="Create a password") }}
+<div class="password-wrapper">
+    {{ form.password(
+        class="form-control",
+        placeholder="Create a password",
+        id="registerPassword"
+    ) }}
+    <button type="button" class="password-toggle"
+            onclick="togglePassword('registerPassword', this)">
+        👁
+    </button>
+</div>
                 {% for error in form.password.errors %}
                     <small class="error-message">{{ error }}</small>
                 {% endfor %}
