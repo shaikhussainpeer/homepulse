@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account | HomePulse{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <div class="form-container">
+
+        <div class="form-card">
+
+            <div class="text-center mb-2">
+                <div class="feature-icon" style="margin: 0 auto 15px;">
+                    🌱
+                </div>
+
+                <h1>Create Account</h1>
+
+                <p class="form-subtitle">
+                    Join HomePulse and start managing your energy.
+                </p>
+            </div>
+
+            <form method="POST" action="{{ url_for('register') }}">
+
+                {{ form.hidden_tag() }}
+
+                <div class="form-group">
+                    {{ form.name.label }}
+
+                    {{ form.name(
+                        class="form-control",
+                        placeholder="Enter your full name",
+                        autocomplete="name"
+                    ) }}
+
+                    {% for error in form.name.errors %}
+                        <small class="text-green">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.email.label }}
+
+                    {{ form.email(
+                        class="form-control",
+                        placeholder="Enter your email address",
+                        autocomplete="email"
+                    ) }}
+
+                    {% for error in form.email.errors %}
+                        <small class="text-green">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.password.label }}
+
+                    {{ form.password(
+                        class="form-control",
+                        placeholder="Create a strong password",
+                        autocomplete="new-password"
+                    ) }}
+
+                    {% for error in form.password.errors %}
+                        <small class="text-green">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.confirm_password.label }}
+
+                    {{ form.confirm_password(
+                        class="form-control",
+                        placeholder="Confirm your password",
+                        autocomplete="new-password"
+                    ) }}
+
+                    {% for error in form.confirm_password.errors %}
+                        <small class="text-green">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Create My Account →
+                </button>
+
+            </form>
+
+            <p class="text-center mt-2 text-muted">
+                Already have an account?
+
+                <a href="{{ url_for('login') }}" class="text-green">
+                    Sign In
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
