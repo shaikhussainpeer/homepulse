@@ -1,0 +1,37 @@
+
+{% extends "base.html" %}
+
+{% block title %}Energy Challenges | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <h1>Energy Saving Challenges</h1>
+    <p>Complete these activities to build energy-saving habits.</p>
+
+    <div class="card">
+        {% for challenge in challenges %}
+        <div class="challenge-item">
+            <h3>{{ challenge.title }}</h3>
+
+            {% if challenge.completed %}
+                <p><strong>Completed</strong> ✓</p>
+            {% else %}
+                <p>Not completed yet</p>
+
+                <form method="POST"
+                      action="{{ url_for('complete_challenge', challenge_id=challenge.id) }}">
+                    <input type="hidden" name="csrf_token"
+                           value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-primary">
+                        Mark as Completed
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+        <hr>
+        {% else %}
+        <p>No challenges available.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
