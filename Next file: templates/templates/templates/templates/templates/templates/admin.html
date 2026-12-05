@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Admin Dashboard</h1>
+    <p>Monitor HomePulse users and platform activity.</p>
+</section>
+
+<section class="stats-grid">
+    <div class="card">
+        <h3>Total Users</h3>
+        <p class="stat-value">{{ stats.users|default(0) }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Appliances</h3>
+        <p class="stat-value">{{ stats.appliances|default(0) }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Registered Devices</h3>
+        <p class="stat-value">{{ stats.devices|default(0) }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Energy Challenges</h3>
+        <p class="stat-value">{{ stats.challenges|default(0) }}</p>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Registered Users</h2>
+
+    {% if users %}
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.role }}</td>
+                    <td>{{ user.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>No registered users found.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Administration</h2>
+    <p>Use this dashboard to monitor registered users and overall platform activity.</p>
+    <p class="muted">Only authorized administrator accounts can access this page.</p>
+</section>
+{% endblock %}
