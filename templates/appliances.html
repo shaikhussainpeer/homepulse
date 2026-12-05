@@ -1,0 +1,233 @@
+
+{% extends "base.html" %}
+
+{% block title %}Appliances | HomePulse{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="page-header flex-between">
+        <div>
+            <h1>🔌 Appliance Management</h1>
+            <p>Add and manage your household electrical appliances.</p>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline">
+            ← Dashboard
+        </a>
+    </div>
+
+    <div class="grid-2">
+
+        <div class="card">
+            <h2 class="section-title">Add New Appliance</h2>
+
+            <form method="POST" action="{{ url_for('appliances') }}">
+
+                {{ form.hidden_tag() }}
+
+                <div class="form-group">
+                    {{ form.name.label }}
+
+                    {{ form.name(
+                        class="form-control",
+                        placeholder="Example: Air Conditioner"
+                    ) }}
+
+                    {% for error in form.name.errors %}
+                        <small class="text-green">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.category.label }}
+
+                    {{ form.category(class="form-control") }}
+
+                    {% for error in form.category.errors %}
+                        <small class="text-green">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.wattage.label }}
+
+                    {{ form.wattage(
+                        class="form-control",
+                        placeholder="Example: 1200"
+                    ) }}
+
+                    {% for error in form.wattage.errors %}
+                        <small class="text-green">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.hours.label }}
+
+                    {{ form.hours(
+                        class="form-control",
+                        placeholder="Daily usage hours"
+                    ) }}
+
+                    {% for error in form.hours.errors %}
+                        <small class="text-green">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.quantity.label }}
+
+                    {{ form.quantity(
+                        class="form-control",
+                        placeholder="Number of appliances"
+                    ) }}
+
+                    {% for error in form.quantity.errors %}
+                        <small class="text-green">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    + Add Appliance
+                </button>
+
+            </form>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">Energy Usage Guide</h2>
+
+            <p class="text-muted mb-2">
+                Enter the actual power rating from your appliance label
+                whenever possible.
+            </p>
+
+            <div class="flex-between mb-2">
+                <span>💡 LED Bulb</span>
+                <strong>9–15 W</strong>
+            </div>
+
+            <div class="flex-between mb-2">
+                <span>🌀 Ceiling Fan</span>
+                <strong>50–75 W</strong>
+            </div>
+
+            <div class="flex-between mb-2">
+                <span>📺 Television</span>
+                <strong>60–150 W</strong>
+            </div>
+
+            <div class="flex-between mb-2">
+                <span>❄️ Air Conditioner</span>
+                <strong>1000–2000 W</strong>
+            </div>
+
+            <div class="flex-between mb-2">
+                <span>🧊 Refrigerator</span>
+                <strong>100–300 W</strong>
+            </div>
+
+            <p class="text-muted mt-2">
+                These are approximate examples, not fixed ratings.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="card mt-3">
+
+        <div class="flex-between mb-2">
+            <div>
+                <h2 class="section-title">Your Appliances</h2>
+                <p class="text-muted">
+                    View your registered household appliances.
+                </p>
+            </div>
+
+            <span class="badge badge-success">
+                {{ appliances|length }} Appliances
+            </span>
+        </div>
+
+        {% if appliances %}
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Appliance</th>
+                            <th>Category</th>
+                            <th>Power (W)</th>
+                            <th>Hours/Day</th>
+                            <th>Quantity</th>
+                            <th>Monthly Units</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for appliance in appliances %}
+                        <tr>
+                            <td>{{ appliance.name }}</td>
+                            <td>{{ appliance.category }}</td>
+                            <td>{{ appliance.wattage }}</td>
+                            <td>{{ appliance.hours }}</td>
+                            <td>{{ appliance.quantity }}</td>
+                            <td>
+                                {{ "%.2f"|format(
+                                    appliance.monthly_units
+                                ) }} kWh
+                            </td>
+                            <td>
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'delete_appliance',
+                                        appliance_id=appliance.id
+                                    ) }}"
+                                    onsubmit="return confirm('Delete this appliance?');"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="{{ csrf_token() }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-danger"
+                                    >
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        {% else %}
+
+            <div class="text-center" style="padding: 35px 10px;">
+                <div class="feature-icon" style="margin: auto auto 15px;">
+                    🔌
+                </div>
+
+                <h3>No Appliances Added Yet</h3>
+
+                <p class="text-muted mt-1">
+                    Add your first appliance using the form above.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
