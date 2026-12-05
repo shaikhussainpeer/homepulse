@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block title %}Smart Saving Tips | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Smart Energy Saving Tips</h1>
+    <p>Discover ways to reduce electricity consumption and save money.</p>
+</section>
+
+<section class="stats-grid">
+    <div class="card">
+        <h3>Your Monthly Consumption</h3>
+        <p class="stat-value">{{ total_units|default(0) }} kWh</p>
+    </div>
+    <div class="card">
+        <h3>Estimated Monthly Bill</h3>
+        <p class="stat-value">₹{{ estimated_bill|default(0) }}</p>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Personalized Recommendations</h2>
+
+    {% if recommendations %}
+        <div class="feature-grid">
+            {% for tip in recommendations %}
+            <article class="card">
+                <h3>💡 {{ tip.title }}</h3>
+                <p>{{ tip.description }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No recommendations available yet. Add appliances to receive tips.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Everyday Energy Saving Tips</h2>
+    <div class="feature-grid">
+        <article class="card">
+            <h3>💡 Switch Off Lights</h3>
+            <p>Turn off lights and fans when you leave a room.</p>
+        </article>
+        <article class="card">
+            <h3>❄️ Use AC Wisely</h3>
+            <p>Keep your AC around 24–26°C to reduce electricity usage.</p>
+        </article>
+        <article class="card">
+            <h3>🔌 Unplug Devices</h3>
+            <p>Unplug chargers and devices when they are not being used.</p>
+        </article>
+        <article class="card">
+            <h3>🌞 Use Natural Light</h3>
+            <p>Make use of daylight instead of switching on lights.</p>
+        </article>
+    </div>
+</section>
+
+<p class="muted">
+    Recommendations are based on registered appliance usage and are estimates.
+</p>
+{% endblock %}
