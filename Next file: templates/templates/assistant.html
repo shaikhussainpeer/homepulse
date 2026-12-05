@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+
+{% block title %}Smart Devices | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Smart Home Devices</h1>
+    <p>Manage and monitor your connected energy devices.</p>
+</section>
+
+<section class="card">
+    <h2>Registered Devices</h2>
+
+    {% if devices %}
+        <div class="feature-grid">
+            {% for device in devices %}
+            <article class="card">
+                <h3>📱 {{ device.name }}</h3>
+                <p>Status: <strong>{{ device.status }}</strong></p>
+            </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No devices registered yet.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Add a Device</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            {{ form.name.label }}
+            {{ form.name(class="form-control", placeholder="Enter device name") }}
+            {% for error in form.name.errors %}
+                <small class="error">{{ error }}</small>
+            {% endfor %}
+        </div>
+        {{ form.submit(class="btn btn-primary") }}
+    </form>
+</section>
+
+<p class="muted">
+    Device connections are simulated for this project. No physical smart meter
+    or IoT hardware is connected.
+</p>
+{% endblock %}
