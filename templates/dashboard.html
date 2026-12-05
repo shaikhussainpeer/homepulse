@@ -1,0 +1,118 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | HomePulse{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="page-header">
+        <h1>Welcome, {{ user.name }}! 👋</h1>
+        <p>Here's your household energy overview.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card stat-card">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-label">Monthly Energy Consumption</div>
+            <div class="stat-value">
+                {{ "%.2f"|format(total_units) }}
+                <span class="text-green" style="font-size:14px;">kWh</span>
+            </div>
+            <p>Estimated monthly usage</p>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-icon">₹</div>
+            <div class="stat-label">Estimated Electricity Bill</div>
+            <div class="stat-value">
+                ₹{{ "%.2f"|format(estimated_bill) }}
+            </div>
+            <p>Based on your registered appliances</p>
+        </div>
+
+        <div class="card stat-card">
+            <div class="stat-icon">🔌</div>
+            <div class="stat-label">Registered Appliances</div>
+            <div class="stat-value">{{ appliance_count }}</div>
+            <p>Appliances in your household</p>
+        </div>
+
+    </div>
+
+    <div class="flex-between mt-3 mb-2">
+        <div>
+            <h2 class="section-title">Quick Actions</h2>
+            <p class="text-muted">Manage your household energy.</p>
+        </div>
+
+        <a href="{{ url_for('appliances') }}" class="btn btn-primary">
+            + Add Appliance
+        </a>
+    </div>
+
+    <div class="grid">
+
+        <a href="{{ url_for('calculator') }}" class="card feature-card">
+            <div class="feature-icon">🧮</div>
+            <h3>Electricity Calculator</h3>
+            <p>Calculate your electricity consumption and estimated cost.</p>
+        </a>
+
+        <a href="{{ url_for('analytics') }}" class="card feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Analytics</h3>
+            <p>Explore your household energy usage with charts.</p>
+        </a>
+
+        <a href="{{ url_for('predictions') }}" class="card feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Predictions</h3>
+            <p>Explore estimated future electricity expenses.</p>
+        </a>
+
+        <a href="{{ url_for('savings') }}" class="card feature-card">
+            <div class="feature-icon">💡</div>
+            <h3>Saving Recommendations</h3>
+            <p>Find ways to improve your energy-saving habits.</p>
+        </a>
+
+        <a href="{{ url_for('budget') }}" class="card feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Budget Planner</h3>
+            <p>Set and track your monthly electricity budget.</p>
+        </a>
+
+        <a href="{{ url_for('reports') }}" class="card feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>Energy Reports</h3>
+            <p>View and download your household energy reports.</p>
+        </a>
+
+    </div>
+
+    <div class="card mt-3">
+        <div class="flex-between">
+            <div>
+                <h2>🌱 Your Energy Journey</h2>
+                <p class="text-muted">
+                    Small changes can make a difference.
+                </p>
+            </div>
+
+            <a href="{{ url_for('challenges') }}" class="btn btn-secondary">
+                View Challenges →
+            </a>
+        </div>
+    </div>
+
+    <p class="text-muted mt-2">
+        Note: Electricity costs are estimates using the configured
+        illustrative rate. Actual bills may differ.
+    </p>
+
+</div>
+
+{% endblock %}
