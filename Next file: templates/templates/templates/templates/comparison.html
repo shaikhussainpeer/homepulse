@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+
+{% block title %}Appliance Comparison | HomePulse{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Appliance Comparison</h1>
+    <p>Compare electricity consumption and estimated monthly costs.</p>
+</section>
+
+<section class="card">
+    <h2>Compare Your Appliances</h2>
+
+    {% if appliances %}
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Appliance</th>
+                    <th>Category</th>
+                    <th>Power (W)</th>
+                    <th>Daily Hours</th>
+                    <th>Monthly Units (kWh)</th>
+                    <th>Estimated Cost (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appliance in appliances %}
+                <tr>
+                    <td>{{ appliance.name }}</td>
+                    <td>{{ appliance.category }}</td>
+                    <td>{{ appliance.wattage }}</td>
+                    <td>{{ appliance.hours }}</td>
+                    <td>{{ appliance.monthly_units }}</td>
+                    <td>₹{{ appliance.monthly_cost }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>No appliances available. Add appliances to compare them.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Comparison Guide</h2>
+    <p>
+        Appliances with higher monthly kWh consumption use more electricity.
+        Compare similar appliances before deciding which one is more energy
+        efficient.
+    </p>
+    <p class="muted">
+        Costs are estimates using an illustrative electricity rate of ₹8 per unit.
+    </p>
+</section>
+{% endblock %}
